@@ -207,7 +207,7 @@ input:focus { border-color: var(--cian); }
 .footer p + p { margin-top: 0.4rem; font-size: 0.95rem; }
 
 /* ---------- 10. Responsivo y accesibilidad ---------- */
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 2rem; }
   .hero-text { order: 1; }
   .hero-media { order: 2; width: min(220px, 65vw); margin-top: 0.5rem; }
