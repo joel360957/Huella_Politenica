@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huella Digital Politécnica | 3IM12 IPN</title>
+  <meta name="description" content="Campaña escolar del grupo 3IM12 del IPN sobre seguridad de cuentas y contraseñas.">
+  <!-- Tipografías: Space Grotesk (títulos) y DM Sans (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== NAVEGACIÓN RÁPIDA (fija arriba) ===== -->
+  <header class="topbar">
+    <a href="#inicio" class="brand">Huella Digital Politécnica</a>
+    <nav aria-label="Navegación principal">
+      <a href="#consejos">Consejos</a>
+      <a href="analizador.html">Analizador</a>
+      <a href="reto.html">Reto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== 1. HERO ===== -->
+    <section id="inicio" class="hero">
+      <div class="hero-text">
+        <p class="badge">Grupo 3IM12 · IPN</p>
+        <h1>Huella Digital Politécnica: <span>Lo que hablas y publicas te representa</span></h1>
+        <p class="lema">Tu cuenta es tu responsabilidad: protégela.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="analizador.html">Probar mi contraseña</a>
+          <a class="btn btn-ghost" href="reto.html">Jugar el reto</a>
+        </div>
+      </div>
+    <div class="hero-media">
+        <img src="Imagenes Index/Imagen_index.png" alt="Ilustración de huella digital y seguridad" class="hero-img">
+      </div>
+    </section>
+
+    <!-- ===== 2. TARJETAS INFORMATIVAS ===== -->
+    <section id="consejos que protegen tu cuenta</h2>
+      <p class="section-os" class="section">
+      <h2>Cuatro hábitos que puedes practicar para proteger tus cuentas</p>
+
+      <div class="cards">
+        <!-- Cada tarjeta es un botón que despliega su ejemplo -->
+        <article class="glass card">
+          <button class="card-toggle" aria-expanded="false">
+            <span class="card-icon">🔐</span>
+            <h3>Contraseñas seguras</h3>
+            <p>Largas y difíciles de adivinar.</p>
+          </button>
+          <div class="card-body">
+            <p class="bad">✗ <code>ipn2024</code> — corta y predecible.</p>
+            <p class="good">✓ <code>Mi-Tortuga-Come-Pasto-7!</code> — una frase larga que sí recuerdas.</p>
+          </div>
+        </article>
+
+        <article class="glass card">
+          <button class="card-toggle" aria-expanded="false">
+            <span class="card-icon">🗝️</span>
+            <h3>Una contraseña por cuenta</h3>
+            <p>Si una cae, las demás siguen a salvo.</p>
+          </button>
+          <div class="card-body">
+            <p class="bad">✗ Usas la misma clave en Instagram, correo y SAES. Se filtra una y pierden todas.</p>
+            <p class="good">✓ Claves distintas y un gestor de contraseñas para guardarlas.</p>
+          </div>
+        </article>
+
+        <article class="glass card">
+          <button class="card-toggle" aria-expanded="false">
+            <span class="card-icon">📲</span>
+            <h3>Autenticación de dos factores</h3>
+            <p>Un segundo candado además de la clave.</p>
+          </button>
+          <div class="card-body">
+            <p class="bad">✗ Alguien conoce tu clave y entra sin problema.</p>
+            <p class="good">✓ Con 2FA también necesita el código de tu app y no puede entrar. Actívalo en tu correo y redes.</p>
+          </div>
+        </article>
+
+        <article class="glass card">
+          <button class="card-toggle" aria-expanded="false">
+            <span class="card-icon">🎣</span>
+            <h3>Phishing y claves ajenas</h3>
+            <p>Nadie legítimo te pide tu contraseña.</p>
+          </button>
+          <div class="card-body">
+            <p class="bad">✗ «Tu beca será cancelada, entra aquí y confirma tu clave». Es un enlace falso.</p>
+            <p class="good">✓ Revisa la dirección, no des clic y nunca compartas tu clave, ni con tus amigos.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 3. ACCESO A LOS SIMULADORES (cada uno en su propia página) ===== -->
+    <section id="simuladores" class="section">
+      <h2>Practica con dos actividades interactivas</h2>
+      <p class="section-intro">¿Cual quieres probar primero?</p>
+      <div class="cards sim-links">
+        <a href="analizador.html" class="glass sim-card">
+  <h3>Analizador de contraseñas</h3>
+  <p>Pon a prueba una clave y descubre qué tan fácil sería adivinarla.</p>
+  <img src="Imagenes Index Tarjetas Interactivas/imagen_analizador.png" alt="Ilustración del analizador de contraseñas" class="sim-img">
+  <span class="btn btn-primary">Abrir analizador</span>
+</a>
+        <a href="reto.html" class="glass sim-card">
+  <h3>Juego: ¿Puedes adivinar la contraseña?</h3>
+  <p>Revisa el perfil público de un estudiante y descubre su clave débil.</p>
+  <img src="Imagenes Index Tarjetas Interactivas/imagen_simulador.png" alt="Ilustración del reto de adivinar la contraseña">
+  <span class="btn btn-primary">Abrir el reto</span>
+</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 5. FOOTER ===== -->
+  <footer class="footer">
+    <p><strong>Desarrollado por el Equipo 7 – Grupo 3IM12</strong></p>
+    <p class="muted">Huella Digital Politécnica: Lo que hablas y publicas te representa · Tu cuenta es tu responsabilidad: protégela.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

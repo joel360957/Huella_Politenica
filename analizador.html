@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador 1: Analizador de contraseñas | Huella Digital Politécnica · 3IM12</title>
+  <meta name="description" content="Analiza qué tan segura es una contraseña de ejemplo en tiempo real.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== NAVEGACIÓN (enlaza con las demás páginas) ===== -->
+  <header class="topbar">
+    <a href="index.html" class="brand">Huella Digital Politécnica</a>
+    <nav aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#consejos">Consejos</a>
+      <a href="analizador.html" aria-current="page">Analizador</a>
+      <a href="reto.html">Reto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>Simulador 1: Analizador de contraseñas</h2>
+      <p class="section-intro">Descubre en vivo qué tan fuerte es una contraseña de prueba.</p>
+
+      <div class="glass panel">
+        <p class="warning" role="note">⚠️ <strong>No escribas tus contraseñas reales.</strong> Usa ejemplos inventados. Todo se analiza en tu navegador y no se guarda ni se envía.</p>
+
+        <label for="pwd-input" class="field-label">Escribe una contraseña de prueba</label>
+        <div class="input-row">
+          <input id="pwd-input" type="password" autocomplete="off" spellcheck="false" placeholder="Ejemplo: miperro2008">
+          <button id="toggle-pwd" class="btn btn-ghost" type="button" aria-pressed="false">Mostrar</button>
+        </div>
+
+        <!-- Barra de fuerza con color dinámico -->
+        <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
+          <div id="meter-fill"></div>
+        </div>
+        <p class="meter-info"><strong id="strength-label">Escribe algo para empezar</strong> · Tiempo estimado para descifrarla: <strong id="crack-time">—</strong></p>
+
+        <ul class="checks" id="checks">
+          <li data-check="length">Longitud: <b id="len-count">0</b> (mínimo 12)</li>
+          <li data-check="upper">Mayúsculas</li>
+          <li data-check="lower">Minúsculas</li>
+          <li data-check="number">Números</li>
+          <li data-check="symbol">Símbolos</li>
+          <li data-check="pattern">Sin patrones comunes</li>
+        </ul>
+        <p id="pattern-msg" class="pattern-msg" aria-live="polite"></p>
+
+        <div class="generator">
+          <button id="generate-btn" class="btn btn-primary" type="button">Generar ejemplo seguro</button>
+          <code id="generated-pwd">—</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p><strong>Desarrollado por el Equipo 7 – Grupo 3IM12</strong></p>
+    <p class="muted">Huella Digital Politécnica: Lo que hablas y publicas te representa · Tu cuenta es tu responsabilidad: protégela.</p>
+  </footer>
+
+  <script src="analizador.js"></script>
+</body>
+</html>

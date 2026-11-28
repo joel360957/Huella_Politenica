@@ -1,0 +1,231 @@
+/* ==========================================================
+   Huella Digital Politécnica · Grupo 3IM12
+   Estilos: modo oscuro, glassmorphism, acentos guinda y cian
+   ========================================================== */
+
+/* ---------- 1. Variables de diseño ---------- */
+:root {
+  --bg: #000000;
+  --text: #e8ecf1;
+  --muted: #9aa5b1;
+  --guinda: #800020;
+  --guinda-claro: #b3123f;   /* versión más clara para texto sobre fondo oscuro */
+  --cian: #00f5d4;
+  --good: #00f5d4;
+  --bad: #ff5d73;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --radius: 18px;
+  --font-title: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(128, 0, 32, 0.45), transparent 45%),
+    radial-gradient(circle at 90% 35%, rgba(0, 245, 212, 0.12), transparent 40%),
+    var(--bg);
+  background-attachment: fixed;
+}
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.15; }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin-bottom: 0.5rem; }
+a { color: inherit; text-decoration: none; }
+code { font-family: ui-monospace, Consolas, monospace; color: var(--cian); word-break: break-all; }
+.muted { color: var(--muted); }
+
+/* Foco visible para navegación con teclado */
+:focus-visible { outline: 3px solid var(--cian); outline-offset: 3px; }
+
+/* ---------- 3. Componentes reutilizables ---------- */
+/* Tarjeta de cristal (glassmorphism) */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.btn {
+  font: 700 1rem var(--font-body);
+  padding: 0.75rem 1.3rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: var(--text);
+  transition: transform 0.15s, background 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--guinda); border-color: var(--guinda-claro); }
+.btn-primary:hover { background: var(--guinda-claro); }
+.btn-ghost { background: transparent; border-color: var(--cian); color: var(--cian); }
+.btn-ghost:hover { background: rgba(0, 245, 212, 0.1); }
+
+/* ---------- 4. Barra superior ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 0.8rem clamp(1rem, 4vw, 3rem);
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+}
+.brand { font-family: var(--font-title); font-weight: 700; color: var(--cian); }
+.topbar nav { display: flex; gap: 1.2rem; }
+.topbar nav a { color: var(--muted); font-weight: 500; }
+.topbar nav a:hover { color: var(--text); }
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 2rem;
+  max-width: 1200px; margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 3rem);
+  min-height: 80vh;
+}
+.badge {
+  display: inline-block; padding: 0.3rem 0.9rem; margin-bottom: 1.2rem;
+  border: 1px solid var(--guinda-claro); border-radius: 99px;
+  color: var(--text); background: rgba(128, 0, 32, 0.35); font-weight: 700;
+}
+.hero h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); }
+.hero h1 span { display: block; margin-top: 0.4rem; font-size: 0.55em; color: var(--muted); font-weight: 500; }
+.lema {
+  margin: 1.5rem 0; font-family: var(--font-title); font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+  color: var(--cian); padding-left: 1rem; border-left: 4px solid var(--guinda);
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+/* Imagen centrada en el hero */
+.hero-media {
+  justify-self: center;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: min(320px, 75vw);
+  aspect-ratio: 1 / 1;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* cámbialo a 'contain' si no quieres que se recorte nada */
+  border-radius: 18px; /* pon 50% si la quieres circular */
+  display: block;
+}
+
+/* ---------- 6. Secciones ---------- */
+.section { max-width: 1100px; margin: 0 auto; padding: 4rem clamp(1rem, 4vw, 2rem); }
+.section-intro { color: var(--muted); margin-bottom: 1.8rem; }
+.panel { padding: clamp(1.2rem, 3vw, 2rem); margin-top: 1.5rem; }
+
+/* Tarjetas informativas */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; align-items: start; }
+.card-toggle {
+  width: 100%; text-align: left; background: none; border: 0; color: inherit;
+  font: inherit; padding: 1.4rem; cursor: pointer; border-radius: var(--radius);
+}
+.card-icon { font-size: 2rem; }
+.card h3 { margin: 0.6rem 0 0.3rem; font-size: 1.25rem; }
+.card-toggle p { color: var(--muted); font-size: 0.98rem; }
+.card:hover { border-color: var(--cian); }
+.card-body { display: none; padding: 0 1.4rem 1.4rem; font-size: 0.98rem; }
+.card-body p { margin-top: 0.6rem; }
+.card.open { border-color: var(--cian); }
+.card.open .card-body { display: block; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+
+/* ---------- 7. Analizador ---------- */
+.warning {
+  padding: 0.9rem 1.1rem; margin-bottom: 1.4rem; border-radius: 12px;
+  background: rgba(128, 0, 32, 0.3); border: 1px solid var(--guinda-claro);
+}
+.field-label { display: block; margin-bottom: 0.4rem; font-weight: 700; }
+.input-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+input[type="password"], input[type="text"] {
+  flex: 1; min-width: 200px; padding: 0.8rem 1rem; font: 1.1rem ui-monospace, Consolas, monospace;
+  color: var(--text); background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--glass-border); border-radius: 12px;
+}
+input:focus { border-color: var(--cian); }
+
+/* Barra de fuerza */
+.meter { height: 14px; margin: 1.2rem 0 0.6rem; background: rgba(255, 255, 255, 0.1); border-radius: 99px; overflow: hidden; }
+#meter-fill { height: 100%; width: 0; background: var(--bad); border-radius: 99px; transition: width 0.3s, background 0.3s; }
+
+.checks { list-style: none; padding: 0; margin: 1.2rem 0 0.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem; }
+.checks li { padding: 0.5rem 0.8rem; border-radius: 10px; background: rgba(255, 255, 255, 0.04); color: var(--muted); }
+.checks li::before { content: "✗ "; color: var(--bad); font-weight: 700; }
+.checks li.ok { color: var(--text); }
+.checks li.ok::before { content: "✓ "; color: var(--good); }
+.pattern-msg { color: var(--bad); min-height: 1.6rem; }
+
+.generator { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.2rem; }
+
+/* ---------- Tarjetas de acceso a los simuladores ---------- */
+.sim-card { display: block; padding: 1.6rem; transition: border-color 0.2s, transform 0.15s; }
+.sim-card img {
+  width: 100%;
+  max-width: 130px;   /* ajusta este número: 100px–140px suele verse muy proporcionado */
+  height: 110px;
+  object-fit: contain;
+  margin: 0.5rem auto 1.2rem;
+  display: block;
+}
+.sim-card:hover { border-color: var(--cian); transform: translateY(-3px); }
+.sim-card p { color: var(--muted); margin: 0.4rem 0 1.2rem; }
+.sim-card .btn { display: inline-block; }
+.topbar nav a[aria-current="page"] { color: var(--cian); }
+
+/* ---------- 8. Minijuego ---------- */
+.game-head { display: flex; justify-content: space-between; margin-bottom: 1rem; color: var(--cian); }
+.profile { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.avatar {
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 2rem;
+  background: linear-gradient(135deg, var(--guinda), #1a1a1a); border: 2px solid var(--cian);
+}
+.posts { display: grid; gap: 0.8rem; margin-bottom: 1.4rem; }
+.post { padding: 0.9rem 1.1rem; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border-left: 3px solid var(--guinda-claro); }
+.post small { display: block; color: var(--muted); margin-top: 0.3rem; }
+.hint { margin-top: 0.6rem; color: var(--cian); min-height: 1.6rem; }
+.result { margin-top: 1.4rem; padding: 1.2rem; border-radius: 12px; background: rgba(0, 0, 0, 0.5); border: 1px solid var(--glass-border); }
+.result h3 { margin-bottom: 0.5rem; }
+.result.win h3 { color: var(--good); }
+.result.lose h3 { color: var(--bad); }
+.result p { margin-bottom: 1rem; }
+.shake { animation: shake 0.35s; }
+@keyframes shake { 25% { translate: -6px; } 75% { translate: 6px; } }
+
+/* ---------- 9. Footer ---------- */
+.footer { text-align: center; padding: 3rem 1rem; margin-top: 3rem; border-top: 3px solid var(--guinda); background: rgba(0, 0, 0, 0.6); }
+.footer p + p { margin-top: 0.4rem; font-size: 0.95rem; }
+
+/* ---------- 10. Responsivo y accesibilidad ---------- */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-media { order: -1; width: min(220px, 65vw); }
+  .brand { font-size: 0.9rem; }
+  .topbar nav { gap: 0.8rem; font-size: 0.95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+/* Centrar textos y botones solo en las secciones de hábitos y simuladores */
+#consejos,
+#simuladores,
+#consejos .card-toggle,
+#simuladores .sim-card {
+  text-align: center;
+}
+
+#simuladores .sim-card .btn {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+}
