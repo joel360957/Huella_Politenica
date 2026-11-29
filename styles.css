@@ -207,10 +207,25 @@ input:focus { border-color: var(--cian); }
 .footer p + p { margin-top: 0.4rem; font-size: 0.95rem; }
 
 /* ---------- 10. Responsivo y accesibilidad ---------- */
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 2rem; }
-  .hero-text { order: 1; }
-  .hero-media { order: 2; width: min(220px, 65vw); margin-top: 0.5rem; }
+/* ---------- 10. Responsivo y accesibilidad ---------- */
+@media (max-width: 1024px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    min-height: auto;
+    padding-bottom: 2rem;
+  }
+  .hero-text {
+    order: 1;
+    width: 100%;
+  }
+  .hero-media {
+    order: 2;
+    width: min(220px, 65vw);
+    margin-top: 0.5rem;
+  }
   .brand { font-size: 0.9rem; }
   .topbar nav { gap: 0.8rem; font-size: 0.95rem; }
 }
